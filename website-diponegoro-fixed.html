@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perang Diponegoro | Jejak Nusantara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100f0d;--panel:#191713;--panel2:#211d17;--gold:#c5a46b;--gold2:#e1c38d;--cream:#e9dfcc;--muted:#a69b89;--line:rgba(197,164,107,.25)}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;width:100%;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:17px 7%;background:rgba(16,15,13,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.logo{font-family:'Cinzel',serif;color:var(--gold2);font-weight:700;letter-spacing:2px}
+.nav-links{display:flex;gap:20px}.nav-links a{font-size:12px;color:var(--muted)}.nav-links a:hover{color:var(--gold2)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:7px 12px}
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 9% 80px;background:linear-gradient(90deg,rgba(12,11,9,.97),rgba(12,11,9,.78),rgba(12,11,9,.38)),linear-gradient(0deg,var(--bg),transparent 35%),url('images/perang-1.jpg') center/cover}
+.hero-content{max-width:720px}.eyebrow,.section-label{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:15px}
+h1,h2{font-family:'Cinzel',serif;line-height:1.2}h1{font-size:clamp(40px,7vw,82px);margin-bottom:22px}h1 span{color:var(--gold2)}
+.hero p{max-width:580px;color:#c1b6a5;font-size:15px;margin-bottom:30px}
+.btn{display:inline-block;padding:12px 23px;background:var(--gold);color:#17130d;font-size:12px;font-weight:700;letter-spacing:1px}
+section{padding:90px 9%}.dark{background:var(--panel)}
+.section-title{font-size:clamp(27px,4vw,43px);margin-bottom:20px}
+.desc{color:var(--muted);max-width:720px;font-size:14px;margin-bottom:35px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.prose p{color:#bdb3a4;font-size:14px;margin-bottom:16px}
+.photo{background:var(--panel);border:1px solid var(--line);padding:10px}
+.photo img{width:100%;height:100%;max-height:480px;object-fit:cover;display:block}
+.caption{font-size:11px;color:var(--muted);padding:10px 4px 2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:55px}
+.stat{text-align:center;padding:24px 10px;border-right:1px solid var(--line)}.stat:last-child{border:0}
+.stat strong{display:block;color:var(--gold2);font:700 28px 'Cinzel',serif}.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--panel2);border:1px solid var(--line);padding:25px}
+.card h3,.media-card h3{font:600 21px 'Playfair Display',serif;color:var(--gold2);margin-bottom:9px}
+.card p,.media-card p{font-size:13px;color:var(--muted)}
+.timeline{max-width:800px;margin:35px auto 0;border-left:1px solid var(--gold);padding-left:30px}
+.event{position:relative;padding:0 0 32px}.event:before{content:"";position:absolute;left:-37px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.year{font:700 21px 'Cinzel',serif;color:var(--gold2)}.event p{font-size:13px;color:var(--muted)}
+.people,.gallery,.videos,.journals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.media-card{background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.media-card img{width:100%;height:270px;object-fit:cover;display:block}
+.media-body{padding:18px}.media-body p{font-size:12px;color:var(--muted)}
+.video-frame{aspect-ratio:16/9;background:#080706}.video-frame iframe{width:100%;height:100%;border:0}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--gold);padding:3px 8px;font-size:10px;margin-bottom:10px}
+.read{display:inline-block;color:var(--gold2);font-size:12px;border-bottom:1px solid var(--gold);margin-top:15px;padding-bottom:3px}
+.quote{margin-top:35px;padding:28px;border-left:3px solid var(--gold);background:var(--panel2);font:italic 22px 'Playfair Display',serif}
+.quiz{max-width:720px;background:var(--panel);border:1px solid var(--line);padding:25px}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;background:var(--panel2);border:1px solid var(--line);color:var(--cream);cursor:pointer}
+.option:hover{border-color:var(--gold)}#result{color:var(--gold2);margin-top:15px;font-size:13px}
+footer{text-align:center;background:#090807;padding:45px 8%;border-top:1px solid var(--line)}footer h2{color:var(--gold2);font-size:22px}footer p{color:var(--muted);font-size:12px}
+@media(max-width:850px){.nav-links{display:none;position:absolute;top:60px;left:0;width:100%;padding:20px;background:#14120f;flex-direction:column}.nav-links.show{display:flex}.menu-btn{display:block}.grid2{grid-template-columns:1fr}.people,.gallery,.videos,.journals{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){section{padding:70px 7%}.hero{padding:120px 7% 70px}.people,.gallery,.videos,.journals,.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#home">JEJAK NUSANTARA</a>
+  <button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">MENU</button>
+  <div class="nav-links">
+    <a href="#sejarah">Sejarah</a><a href="#latar">Latar Belakang</a><a href="#kronologi">Kronologi</a>
+    <a href="#tokoh">Tokoh</a><a href="#galeri">Galeri</a><a href="#video">Video</a><a href="#referensi">Referensi</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">1825–1830 · Perlawanan Fisik</div>
+    <h1>PERANG<br><span>DIPONEGORO</span></h1>
+    <p>Kisah perjuangan Pangeran Diponegoro bersama rakyat Jawa dalam melawan kolonialisme Belanda. Sebuah peristiwa besar dalam sejarah perlawanan terhadap penjajahan.</p>
+    <a class="btn" href="#sejarah">JELAJAHI SEJARAH ↗</a>
+  </div>
+</header>
+
+<section id="sejarah">
+  <div class="grid2">
+    <div class="prose">
+      <div class="section-label">01 — Mengenal Peristiwa</div>
+      <h2 class="section-title">Awal Perlawanan yang Mengguncang Jawa</h2>
+      <p>Perang Diponegoro atau Perang Jawa berlangsung pada tahun 1825 hingga 1830. Perang ini dipimpin oleh Pangeran Diponegoro dan melibatkan berbagai lapisan masyarakat.</p>
+      <p>Perlawanan muncul akibat campur tangan Belanda dalam urusan Keraton Yogyakarta, beban pajak yang memberatkan rakyat, serta kebijakan kolonial yang merugikan masyarakat.</p>
+      <p>Perang ini menjadi salah satu peristiwa penting dalam sejarah Indonesia karena memperlihatkan kuatnya semangat perlawanan rakyat terhadap penjajahan.</p>
+    </div>
+    <div class="photo">
+      <img src="images/diponegoro.jpg" alt="Pangeran Diponegoro">
+      <div class="caption">Potret Pangeran Diponegoro · Gambar yang disediakan untuk website ini</div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>1825</strong><span>AWAL PERANG</span></div><div class="stat"><strong>1830</strong><span>AKHIR PERANG</span></div>
+    <div class="stat"><strong>5 Tahun</strong><span>LAMA PERLAWANAN</span></div><div class="stat"><strong>Jawa</strong><span>WILAYAH UTAMA</span></div>
+  </div>
+</section>
+
+<section class="dark" id="latar">
+  <div class="section-label">02 — Penyebab Perang</div><h2 class="section-title">Latar Belakang Perlawanan</h2>
+  <p class="desc">Perang Diponegoro tidak terjadi secara tiba-tiba. Berbagai persoalan politik, ekonomi, dan sosial mendorong terjadinya perlawanan.</p>
+  <div class="cards">
+    <article class="card"><h3>Campur Tangan Belanda</h3><p>Pemerintah kolonial terlalu banyak mencampuri urusan internal Keraton Yogyakarta sehingga menimbulkan ketegangan.</p></article>
+    <article class="card"><h3>Masalah Tanah Leluhur</h3><p>Pemasangan patok jalan yang melewati kawasan Tegalrejo dan makam leluhur Diponegoro menjadi pemicu langsung pecahnya perlawanan.</p></article>
+    <article class="card"><h3>Pajak yang Memberatkan</h3><p>Kebijakan pajak dan pungutan kolonial menambah beban ekonomi masyarakat dan menimbulkan ketidakpuasan.</p></article>
+    <article class="card"><h3>Ketidakpuasan Rakyat</h3><p>Berbagai kebijakan kolonial yang merugikan masyarakat mendorong dukungan rakyat terhadap perjuangan Diponegoro.</p></article>
+  </div>
+</section>
+
+<section id="kronologi">
+  <div class="section-label">03 — Urutan Peristiwa</div><h2 class="section-title">Kronologi Perang Jawa</h2>
+  <p class="desc">Perjalanan perlawanan selama lima tahun yang mengubah sejarah Yogyakarta dan wilayah Jawa.</p>
+  <div class="timeline">
+    <div class="event"><div class="year">1825</div><p>Perlawanan pecah setelah ketegangan akibat pemasangan patok jalan di kawasan Tegalrejo. Diponegoro memimpin perlawanan terhadap Belanda.</p></div>
+    <div class="event"><div class="year">1826</div><p>Perlawanan meluas ke berbagai wilayah. Dukungan masyarakat semakin besar dan pasukan Diponegoro memperoleh sejumlah keberhasilan.</p></div>
+    <div class="event"><div class="year">1827</div><p>Belanda menerapkan strategi Benteng Stelsel, yaitu membangun benteng-benteng pertahanan untuk mempersempit ruang gerak pasukan Diponegoro.</p></div>
+    <div class="event"><div class="year">1828–1829</div><p>Tekanan terhadap pasukan Diponegoro semakin meningkat. Perlawanan terus berlangsung meskipun kondisi pasukan semakin sulit.</p></div>
+    <div class="event"><div class="year">1830</div><p>Diponegoro ditangkap setelah pertemuan dengan pihak Belanda di Magelang. Penangkapan tersebut menandai berakhirnya Perang Jawa.</p></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="section-label">04 — Bentuk Perlawanan</div><h2 class="section-title">Perjuangan Melawan Kolonialisme</h2>
+  <div class="cards">
+    <article class="card"><h3>Perlawanan Gerilya</h3><p>Pasukan Diponegoro menggunakan pola perlawanan yang memanfaatkan pengetahuan wilayah dan dukungan masyarakat. Perlawanan menyebar di berbagai daerah.</p></article>
+    <article class="card"><h3>Benteng Stelsel</h3><p>Belanda membangun jaringan benteng yang dihubungkan dengan jalan untuk membatasi pergerakan pasukan Diponegoro dan memperkuat pengawasan wilayah.</p></article>
+  </div>
+</section>
+
+<section id="tokoh">
+  <div class="section-label">05 — Tokoh Sejarah</div><h2 class="section-title">Figur di Balik Perang Jawa</h2>
+  <p class="desc">Tokoh-tokoh yang berkaitan dengan peristiwa Perang Diponegoro.</p>
+  <div class="people">
+    <article class="media-card"><img src="images/diponegoro.jpg" alt="Pangeran Diponegoro"><div class="media-body"><h3>Pangeran Diponegoro</h3><p>Pemimpin utama perlawanan rakyat Jawa terhadap pemerintah kolonial Belanda pada 1825–1830.</p></div></article>
+    <article class="media-card"><img src="images/hendrik.jpg" alt="Potret tokoh militer Belanda"><div class="media-body"><h3>Tokoh Militer Belanda</h3><p>Potret tokoh militer dari pihak Belanda. Pastikan identitas tokoh pada gambar diverifikasi sebelum mencantumkan nama tertentu.</p></div></article>
+    <article class="media-card"><img src="images/perang-1.jpg" alt="Ilustrasi suasana Perang Jawa"><div class="media-body"><h3>Rakyat dan Pasukan Jawa</h3><p>Ilustrasi suasana perjuangan dan dukungan masyarakat dalam Perang Jawa, bukan foto dokumentasi asli.</p></div></article>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="section-label">06 — Akhir Perang</div><h2 class="section-title">Berakhirnya Perlawanan</h2>
+  <div class="grid2">
+    <div class="prose">
+      <p>Pada tahun 1830, Pangeran Diponegoro menghadiri pertemuan dengan pihak Belanda di Magelang. Pertemuan yang dimaksudkan untuk membicarakan penyelesaian konflik berakhir dengan penangkapan dirinya.</p>
+      <p>Setelah ditangkap, Diponegoro dibawa ke Batavia dan kemudian diasingkan ke Manado. Pada tahun 1834, ia dipindahkan ke Makassar dan menghabiskan sisa hidupnya di sana hingga wafat pada tahun 1855.</p>
+    </div>
+    <div class="photo"><img src="images/perang-1.jpg" alt="Ilustrasi Perang Jawa"><div class="caption">Ilustrasi suasana Perang Jawa · Gambar ilustrasi</div></div>
+  </div>
+  <div class="quote">Perjuangan mempertahankan tanah air menjadi bagian penting dari sejarah bangsa.</div>
+</section>
+
+<section id="galeri">
+  <div class="section-label">07 — Dokumentasi Visual</div><h2 class="section-title">Galeri Sejarah</h2>
+  <p class="desc">Galeri ini menggunakan dua gambar yang kamu unggah.</p>
+  <div class="gallery">
+    <article class="media-card"><img src="images/tokoh-pendukung.jpg" alt="Tokoh pendukung Diponegoro"><div class="media-body"><h3>Tokoh Pendukung</h3><p>Potret tokoh pendukung Perang Jawa.</p></div></article>
+    <article class="media-card"><img src="images/perang-2.jpg" alt="Ilustrasi perang Diponegoro"><div class="media-body"><h3>Suasana Perjuangan</h3><p>Ilustrasi suasana perlawanan dan dukungan masyarakat.</p></div></article>
+  </div>
+</section>
+
+<section class="dark" id="video">
+  <div class="section-label">08 — Media Pembelajaran</div><h2 class="section-title">Video Perang Diponegoro</h2>
+  <p class="desc">Empat video yang kamu kirim sebelumnya. Jika video tidak bisa diputar di halaman ini, gunakan tautan YouTube-nya.</p>
+  <div class="videos">
+    <article class="media-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/BzbZS6fmRHE" title="Video Perang Diponegoro 1" loading="lazy" allowfullscreen></iframe></div><div class="media-body"><h3>Video Pembelajaran 01</h3><p>Materi sejarah Perang Diponegoro.</p><a class="read" href="https://youtu.be/BzbZS6fmRHE" target="_blank" rel="noopener">TONTON DI YOUTUBE ↗</a></div></article>
+    <article class="media-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/yyBpiG5Ce_8" title="Video Perang Diponegoro 2" loading="lazy" allowfullscreen></iframe></div><div class="media-body"><h3>Video Pembelajaran 02</h3><p>Referensi audiovisual kedua.</p><a class="read" href="https://youtu.be/yyBpiG5Ce_8" target="_blank" rel="noopener">TONTON DI YOUTUBE ↗</a></div></article>
+    <article class="media-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/qm69RBQ6-iE" title="Video Perang Diponegoro 3" loading="lazy" allowfullscreen></iframe></div><div class="media-body"><h3>Video Pembelajaran 03</h3><p>Referensi audiovisual ketiga.</p><a class="read" href="https://youtu.be/qm69RBQ6-iE" target="_blank" rel="noopener">TONTON DI YOUTUBE ↗</a></div></article>
+  </div>
+  <div class="videos" style="margin-top:18px;grid-template-columns:repeat(3,1fr)">
+    <article class="media-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/Uc2ueMIevD0" title="Video Perang Diponegoro 4" loading="lazy" allowfullscreen></iframe></div><div class="media-body"><h3>Video Pembelajaran 04</h3><p>Referensi audiovisual keempat.</p><a class="read" href="https://youtu.be/Uc2ueMIevD0" target="_blank" rel="noopener">TONTON DI YOUTUBE ↗</a></div></article>
+  </div>
+</section>
+
+<section id="referensi">
+  <div class="section-label">09 — Sumber Informasi</div><h2 class="section-title">Jurnal dan Referensi</h2>
+  <p class="desc">Buka sumber berikut untuk membaca referensi lebih lanjut. Periksa halaman masing-masing untuk detail bibliografi dan sitasi lengkap.</p>
+  <div class="journals">
+    <article class="media-card"><div class="media-body"><span class="tag">BUKU DIGITAL</span><h3>Referensi Perang Jawa</h3><p>Buku digital yang kamu kirim melalui Google Books.</p><a class="read" href="https://books.google.co.id/books?hl=id&lr=&id=3ClRDwAAQBAJ&oi=fnd&pg=PP1&dq=perang+jawa+pangeran+diponegoro" target="_blank" rel="noopener">BUKA BUKU ↗</a></div></article>
+    <article class="media-card"><div class="media-body"><span class="tag">JURNAL</span><h3>Artikel Jurnal UPY</h3><p>Artikel terkait kepemimpinan Pangeran Diponegoro dalam Perang Jawa.</p><a class="read" href="https://journal.upy.ac.id/index.php/pkn/article/view/5205" target="_blank" rel="noopener">BACA JURNAL ↗</a></div></article>
+    <article class="media-card"><div class="media-body"><span class="tag">JURNAL FACTUM</span><h3>Artikel Sejarah Perang Diponegoro</h3><p>Artikel pada jurnal FACTUM, Universitas Pendidikan Indonesia.</p><a class="read" href="https://ejournal-social.upi.edu/factum/article/view/197" target="_blank" rel="noopener">BACA JURNAL ↗</a></div></article>
+    <article class="media-card"><div class="media-body"><span class="tag">JURNAL ELEKTROSISTA</span><h3>Artikel Jurnal Elektrosista</h3><p>Referensi dari Jurnal Elektrosista, Akademi Militer.</p><a class="read" href="https://ojs.akmil.ac.id/index.php/jurnal-elektrosista/article/view/198" target="_blank" rel="noopener">BACA JURNAL ↗</a></div></article>
+  </div>
+</section>
+
+<section class="dark" id="kuis">
+  <div class="section-label">10 — Uji Pemahaman</div><h2 class="section-title">Seberapa Jauh Kamu Memahami?</h2>
+  <p class="desc">Jawab pertanyaan singkat berikut untuk menguji pemahamanmu.</p>
+  <div class="quiz"><h3 id="question">Pada tahun berapa Perang Diponegoro dimulai?</h3><div id="options"></div><div id="result"></div></div>
+</section>
+
+<footer><h2>JEJAK NUSANTARA</h2><p>Mengenal sejarah, memahami perjuangan, menghargai masa lalu.</p><p style="margin-top:18px">Website Pembelajaran Sejarah · Perang Diponegoro · 1825–1830</p></footer>
+
+<script>
+const questions=[
+ {q:"1. Pada tahun berapa Perang Diponegoro dimulai?",o:["A. 1808","B. 1825","C. 1830","D. 1945"],a:1},
+ {q:"2. Siapa pemimpin utama Perang Diponegoro?",o:["A. Sultan Agung","B. Pattimura","C. Pangeran Diponegoro","D. Tuanku Imam Bonjol"],a:2},
+ {q:"3. Apa nama strategi Belanda yang menggunakan jaringan benteng?",o:["A. Benteng Stelsel","B. Politik Etis","C. Tanam Paksa","D. Politik Pintu Terbuka"],a:0},
+ {q:"4. Di kota mana Diponegoro ditangkap pada tahun 1830?",o:["A. Batavia","B. Semarang","C. Magelang","D. Surabaya"],a:2}
+];
+let current=0,score=0;
+function showQuestion(){
+ const q=questions[current];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("options").innerHTML=q.o.map((v,i)=>`<button class="option" onclick="answer(${i})">${v}</button>`).join("");
+ document.getElementById("result").textContent=`Pertanyaan ${current+1} dari ${questions.length}`;
+}
+function answer(i){
+ const q=questions[current];
+ if(i===q.a){score++;document.getElementById("result").textContent="Benar! Jawaban kamu tepat."}
+ else{document.getElementById("result").textContent="Belum tepat. Jawaban: "+q.o[q.a]}
+ document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+ setTimeout(()=>{
+  current++;
+  if(current<questions.length)showQuestion();
+  else{
+   document.getElementById("question").textContent="Kuis Selesai!";
+   document.getElementById("options").innerHTML='<button class="btn" onclick="restart()">ULANGI KUIS</button>';
+   document.getElementById("result").textContent=`Skor kamu: ${score} dari ${questions.length}. Terima kasih sudah belajar!`;
+  }
+ },1100);
+}
+function restart(){current=0;score=0;showQuestion()}
+showQuestion();
+</script>
+</body>
+</html>
